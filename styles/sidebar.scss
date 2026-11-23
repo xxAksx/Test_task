@@ -78,6 +78,10 @@ $item-heigth: 44px;
         font-style: normal;
         font-weight: 700;
         line-height: 16px; /* 145.455% */
+        &--active {
+            background: $secondary-color;
+            color: $primary-color;
+        }
     }
     &__collapse {
         display: flex;

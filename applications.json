@@ -1,0 +1,290 @@
+{
+    "1001": {
+        "name": "Иванов Сергей",
+        "email": "sergey.ivanov@mail.ru",
+        "service": "IPTV пакет",
+        "status": "Активна",
+        "summ": "8 900 ₽",
+        "date": "2026-10-07",
+        "sla": "Сегодня"
+    },
+    "1002": {
+        "name": "Петров Дмитрий",
+        "email": "d.petrov@yandex.ru",
+        "service": "Поддержка",
+        "status": "В работе",
+        "summ": "0 ₽",
+        "date": "2026-10-06",
+        "sla": "1 день"
+    },
+    "1003": {
+        "name": "Смирнов Алексей",
+        "email": "smirnov.alex@bk.ru",
+        "service": "Переезд",
+        "status": "Активна",
+        "summ": "3 200 ₽",
+        "date": "2026-10-06",
+        "sla": "1 день"
+    },
+    "1004": {
+        "name": "Кузнецов Павел",
+        "email": "pkuznetsov@gmail.com",
+        "service": "Интернет",
+        "status": "Ожидает",
+        "summ": "12 400 ₽",
+        "date": "2026-10-07",
+        "sla": "4 часа"
+    },
+    "1005": {
+        "name": "Попов Артем",
+        "email": "artem.popov_88@inbox.ru",
+        "service": "Интернет + ТВ",
+        "status": "В работе",
+        "summ": "15 100 ₽",
+        "date": "2026-10-05",
+        "sla": "2 дня"
+    },
+    "1006": {
+        "name": "Васильев Михаил",
+        "email": "mihail.v@outlook.com",
+        "service": "Роутер",
+        "status": "Ожидает",
+        "summ": "5 600 ₽",
+        "date": "2026-10-07",
+        "sla": "2 часа"
+    },
+    "1007": {
+        "name": "Морозов Виктор",
+        "email": "morozov.v.p@rambler.ru",
+        "service": "Техник",
+        "status": "Закрыта",
+        "summ": "1 900 ₽",
+        "date": "2026-10-07",
+        "sla": "—"
+    },
+    "1008": {
+        "name": "Новиков Александр",
+        "email": "alex-novikov@workmail.com",
+        "service": "Поддержка",
+        "status": "Ожидает",
+        "summ": "0 ₽",
+        "date": "2026-10-07",
+        "sla": "3 часа"
+    },
+    "1009": {
+        "name": "Егоров Максим",
+        "email": "egorovmaks@list.ru",
+        "service": "Интернет + ТВ",
+        "status": "Просрочена",
+        "summ": "15 100 ₽",
+        "date": "2026-10-07",
+        "sla": "-1 день"
+    },
+    "1010": {
+        "name": "Волков Кирилл",
+        "email": "kirill.volkov_93@mail.ru",
+        "service": "IPTV пакет",
+        "status": "Активна",
+        "summ": "8 900 ₽",
+        "date": "2026-10-07",
+        "sla": "Сегодня"
+    },
+    "1011": {
+        "name": "Захаров Евгений",
+        "email": "e.zakharov@yahoo.com",
+        "service": "Переезд",
+        "status": "В работе",
+        "summ": "3 200 ₽",
+        "date": "2026-10-05",
+        "sla": "2 дня"
+    },
+    "1012": {
+        "name": "Сидоров Роман",
+        "email": "sidr_roman@bk.ru",
+        "service": "Интернет",
+        "status": "Ожидает",
+        "summ": "12 400 ₽",
+        "date": "2026-10-07",
+        "sla": "2 часа"
+    },
+    "1013": {
+        "name": "Голубев Илья",
+        "email": "ilia.golubev@gmail.com",
+        "service": "Техник",
+        "status": "Закрыта",
+        "summ": "1 900 ₽",
+        "date": "2026-10-07",
+        "sla": "—"
+    },
+    "1014": {
+        "name": "Соколов Олег",
+        "email": "o.sokolov@inbox.ru",
+        "service": "Подключение",
+        "status": "В работе",
+        "summ": "10 300 ₽",
+        "date": "2026-10-06",
+        "sla": "1 день"
+    },
+    "1015": {
+        "name": "Лебедев Степан",
+        "email": "lebedev.stepan@yandex.ru",
+        "service": "Роутер",
+        "status": "Активна",
+        "summ": "5 600 ₽",
+        "date": "2026-10-07",
+        "sla": "Сегодня"
+    },
+    "1016": {
+        "name": "Козлов Николай",
+        "email": "nik.kozlov@gmail.com",
+        "service": "Поддержка",
+        "status": "В работе",
+        "summ": "0 ₽",
+        "date": "2026-10-07",
+        "sla": "—"
+    },
+    "1017": {
+        "name": "Смирнова Елена",
+        "email": "lena.smirnova@mail.ru",
+        "service": "IPTV пакет",
+        "status": "Просрочена",
+        "summ": "8 900 ₽",
+        "date": "2026-10-07",
+        "sla": "-2 часа"
+    },
+    "1018": {
+        "name": "Иванова Мария",
+        "email": "m.ivanova@yandex.ru",
+        "service": "Переезд",
+        "status": "Активна",
+        "summ": "3 200 ₽",
+        "date": "2026-10-07",
+        "sla": "Сегодня"
+    },
+    "1019": {
+        "name": "Кузнецова Анна",
+        "email": "anna_kuz@bk.ru",
+        "service": "Интернет",
+        "status": "В работе",
+        "summ": "12 400 ₽",
+        "date": "2026-10-06",
+        "sla": "1 день"
+    },
+    "1020": {
+        "name": "Попова Ольга",
+        "email": "olga.popova@gmail.com",
+        "service": "Интернет + ТВ",
+        "status": "В работе",
+        "summ": "15 100 ₽",
+        "date": "2026-10-05",
+        "sla": "2 дня"
+    },
+    "1021": {
+        "name": "Васильева Екатерина",
+        "email": "kate.vasilyeva@outlook.com",
+        "service": "Подключение",
+        "status": "Ожидает",
+        "summ": "10 300 ₽",
+        "date": "2026-10-07",
+        "sla": "4 часа"
+    },
+    "1022": {
+        "name": "Морозова Наталья",
+        "email": "morozova.nat@rambler.ru",
+        "service": "Техник",
+        "status": "Закрыта",
+        "summ": "1 900 ₽",
+        "date": "2026-10-07",
+        "sla": "—"
+    },
+    "1023": {
+        "name": "Новикова Юлия",
+        "email": "novikova.julia@list.ru",
+        "service": "IPTV пакет",
+        "status": "Активна",
+        "summ": "8 900 ₽",
+        "date": "2026-10-07",
+        "sla": "Сегодня"
+    },
+    "1024": {
+        "name": "Егорова Ирина",
+        "email": "irina.egorova_90@mail.ru",
+        "service": "Поддержка",
+        "status": "Активна",
+        "summ": "0 ₽",
+        "date": "2026-10-07",
+        "sla": "Сегодня"
+    },
+    "1025": {
+        "name": "Волкова Татьяна",
+        "email": "tatiana.volk@inbox.ru",
+        "service": "Интернет",
+        "status": "Закрыта",
+        "summ": "12 400 ₽",
+        "date": "2026-10-07",
+        "sla": "—"
+    },
+    "1026": {
+        "name": "Захарова Кристина",
+        "email": "kristina.z@yandex.ru",
+        "service": "Интернет + ТВ",
+        "status": "Ожидает",
+        "summ": "15 100 ₽",
+        "date": "2026-10-07",
+        "sla": "2 часа"
+    },
+    "1027": {
+        "name": "Голубева Валентина",
+        "email": "golubeva.vp@gmail.com",
+        "service": "Подключение",
+        "status": "В работе",
+        "summ": "10 300 ₽",
+        "date": "2026-10-07",
+        "sla": "1 день"
+    },
+    "1028": {
+        "name": "Соколова Дарья",
+        "email": "darya.sokolova@bk.ru",
+        "service": "Техник",
+        "status": "Активна",
+        "summ": "1 900 ₽",
+        "date": "2026-10-07",
+        "sla": "Сегодня"
+    },
+    "1029": {
+        "name": "Орлова Алина",
+        "email": "alina.orlova@mail.ru",
+        "service": "IPTV пакет",
+        "status": "Активна",
+        "summ": "8 900 ₽",
+        "date": "2026-10-07",
+        "sla": "Сегодня"
+    },
+    "1030": {
+        "name": "Федорова Полина",
+        "email": "fedorova.p@outlook.com",
+        "service": "Переезд",
+        "status": "В работе",
+        "summ": "3 200 ₽",
+        "date": "2026-10-05",
+        "sla": "2 дня"
+    },
+    "1031": {
+        "name": "Михайлова Марина",
+        "email": "mikhailova.m@list.ru",
+        "service": "Поддержка",
+        "status": "Просрочена",
+        "summ": "0 ₽",
+        "date": "2026-10-07",
+        "sla": "-1 день"
+    },
+    "1032": {
+        "name": "Лебедева Анастасия",
+        "email": "anastasiya.lebedeva@yandex.ru",
+        "service": "IPTV пакет",
+        "status": "Активна",
+        "summ": "8 900 ₽",
+        "date": "2026-10-07",
+        "sla": "Сегодня"
+    }
+}

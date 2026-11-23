@@ -5,6 +5,7 @@
     padding-right: 24px;
     &__table-wrapper {
         padding-left: 24px;
+        padding-right: 24px;
         overflow-y: auto;
         max-height: calc(100% - 140px - 80px);
     }
@@ -105,5 +106,27 @@
     }
     &__table-row:nth-child(even) {
         background: #f7fafc;
+    }
+    &__connect {
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        width: 200px;
+        height: 40px;
+        border-radius: 8px;
+        border: 1px solid #DBE3EF;
+        background: $secondary-color;
+        color: #334155;
+        font-size: 13px;
+        font-style: normal;
+        font-weight: 600;
+        line-height: 19px; /* 146.154% */
+        transition: transform 0.4s;
+    }
+    &__connect:hover {
+        transform: scale(1.1);
+        background: $primary-color;
+        color: #FFF;
+        cursor: pointer;
     }
 }

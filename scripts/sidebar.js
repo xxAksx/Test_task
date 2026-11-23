@@ -15,7 +15,7 @@ const itemAuditLog = document.getElementById('item-audit-log');
 function wrap() {
     sidebarHeader.innerHTML = '<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none"><g clip-path="url(#clip0_21_6)"><path d="M12 3L21 12L12 21L3 12L12 3Z" stroke="#60A5FA" stroke-width="3"/><path d="M12 8L16 12L12 16L8 12L12 8Z" fill="#60A5FA"/></g><defs><clipPath id="clip0_21_6"><rect width="24" height="24" fill="white"/></clipPath></defs></svg>';
     collapse.innerHTML = '<svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 20 20" fill="none"><path d="M9.16667 5.83331L5 9.99998L9.16667 14.1666" stroke="#94A3B8" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><path d="M15 5.83331L10.8333 9.99998L15 14.1666" stroke="#94A3B8" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>';
-    
+
     const items = [itemApplications, itemClients, itemContracts, itemTasks, 
                    itemMessages, itemFiles, itemReports, itemSettings, itemAuditLog];
     items.forEach(item => {
