@@ -190,10 +190,10 @@
                     </div>
                 </div>
                 <div class="content__navigation">
-                    <form class="content__navigation-form">
+                    <form class="content__navigation-form" id="filters-form">
                         <div class="form-element">
                             <label for="search" class="form-element__label">Поиск</label>
-                            <input type="text" id="search" class="form-element__form-block form-element__form-block--search" value="Имя, email, номер">
+                            <input type="text" id="search" class="form-element__form-block form-element__form-block--search" placeholder="Имя или email" autocomplete="off">
                             <svg class="form-element__form-ico" xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 16 16" fill="none">
                                 <path d="M7.33334 11.3333C9.54248 11.3333 11.3333 9.54248 11.3333 7.33334C11.3333 5.1242 9.54248 3.33334 7.33334 3.33334C5.1242 3.33334 3.33334 5.1242 3.33334 7.33334C3.33334 9.54248 5.1242 11.3333 7.33334 11.3333Z" stroke="#64748B" stroke-width="2"/>
                                 <path d="M10.6667 10.6667L14 14" stroke="#64748B" stroke-width="2" stroke-linecap="round"/>
@@ -201,7 +201,7 @@
                         </div>
                         <div class="form-element">
                             <label for="status" class="form-element__label">Статус</label>
-                            <select class="form-element__form-block form-element__form-block--status">
+                            <select id="status" class="form-element__form-block form-element__form-block--status">
                                 <option value="Все">Все</option>
                                 <option value="Активно">Активно</option>
                                 <option value="В работе">В работе</option>
@@ -212,7 +212,7 @@
                         </div>
                         <div class="form-element">
                             <label for="type-service" class="form-element__label">Тип услуги</label>
-                            <select class="form-element__form-block form-element__form-block--service-type">
+                            <select id="type-service" class="form-element__form-block form-element__form-block--service-type">
                                 <option value="Все">Все</option>
                                 <option value="Интернет">Интернет</option>
                                 <option value="ТВ">ТВ</option>
@@ -224,22 +224,19 @@
                         </div>
                         <div class="form-element">
                             <label for="period" class="form-element__label">Период</label>
-                            <input type="date" id="period" class="form-element__form-block form-element__form-block--period" value="01.06.2026 - 19.06.2026">
+                            <input type="date" id="period" class="form-element__form-block form-element__form-block--period">
                         </div>
                         <div class="form-element">
                             <label for="manager" class="form-element__label">Менеджер</label>
-                            <select class="form-element__form-block form-element__form-block--manager">
+                            <select id="manager" class="form-element__form-block form-element__form-block--manager">
                                 <option value="Все">Все</option>
-                                <option value="Хз">Хз</option>
-                                <option value="Хз">Хз</option>
-                                <option value="Хз">Хз</option>
-                                <option value="Хз">Хз</option>
-                                <option value="Хз">Хз</option>
-                                <option value="Хз">Хз</option>
+                                <option value="Менеджер №1">Менеджер №1</option>
+                                <option value="Менеджер №2">Менеджер №2</option>
+                                <option value="Менеджер №3">Менеджер №3</option>
                             </select>
                         </div>
                     </form>
-                    <button class="form-element">
+                    <button class="form-element" id="reset-filters" type="button">
                         <span class="form-element__form-block form-element__form-block--reset">Сброс</span>
                     </button>
                 </div>
@@ -268,238 +265,20 @@
                                     <button class="table__connect" id="connect">Подключиться к серверу</button>
                                 </td>
                             </tr>
-                            <!-- <tr class="table__table-row">
-                                <td class="table__cell table__cell--id">1001</td>
-                                <td class="table__cell table__cell--client">Иван Петров</td>
-                                <td class="table__cell">ivan.petrov@example.com</td>
-                                <td class="table__cell">Интернет</td>
-                                <td class="table__cell table__cell--status"><div class="table__status table__status--active">Активна</div></td>
-                                <td class="table__cell table__cell--amount">12 400 ₽</td>
-                                <td class="table__cell">12.06.2026 09:15</td>
-                                <td class="table__cell table__cell--sla">Сегодня</td>
-                                <td class="table__cell">
-                                    <div class="table__button-container">
-                                        <button class="table__button">
-                                            <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 16 16" fill="none">
-                                                <path d="M3.33337 12.6667L5.86671 12.1333L12 6L10 4L3.86671 10.1333L3.33337 12.6667Z" stroke="#334155" stroke-width="1.8" stroke-linejoin="round"/>
-                                                <path d="M9.19995 4.79999L11.2 6.79999" stroke="#334155" stroke-width="1.8" stroke-linecap="round"/>
-                                            </svg>
-                                        </button>
-                                        <button class="table__button">
-                                            <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 16 16" fill="none">
-                                                <path d="M8.00003 5.13334C8.62596 5.13334 9.13337 4.62592 9.13337 4C9.13337 3.37408 8.62596 2.86667 8.00003 2.86667C7.37411 2.86667 6.8667 3.37408 6.8667 4C6.8667 4.62592 7.37411 5.13334 8.00003 5.13334Z" fill="#334155"/>
-                                                <path d="M8.00003 9.13334C8.62596 9.13334 9.13337 8.62592 9.13337 8C9.13337 7.37408 8.62596 6.86667 8.00003 6.86667C7.37411 6.86667 6.8667 7.37408 6.8667 8C6.8667 8.62592 7.37411 9.13334 8.00003 9.13334Z" fill="#334155"/>
-                                                <path d="M8.00003 13.1333C8.62596 13.1333 9.13337 12.6259 9.13337 12C9.13337 11.3741 8.62596 10.8667 8.00003 10.8667C7.37411 10.8667 6.8667 11.3741 6.8667 12C6.8667 12.6259 7.37411 13.1333 8.00003 13.1333Z" fill="#334155"/>
-                                            </svg>
-                                        </button>
-                                    </div>
-                                </td>
-                            </tr>
-                            <tr class="table__table-row">
-                                <td class="table__cell table__cell--id">1002</td>
-                                <td class="table__cell table__cell--client">Мария Сидорова</td>
-                                <td class="table__cell">maria.sid@example.com</td>
-                                <td class="table__cell">IPTV пакет</td>
-                                <td class="table__cell table__cell--status"><div class="table__status table__status--in-progress">В работе</div></td>
-                                <td class="table__cell table__cell--amount">8 900 ₽</td>
-                                <td class="table__cell">13.06.2026 11:42</td>
-                                <td class="table__cell table__cell--sla">2 дня</td>
-                                <td class="table__cell">
-                                    <div class="table__button-container">
-                                        <button class="table__button">
-                                            <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 16 16" fill="none">
-                                                <path d="M3.33337 12.6667L5.86671 12.1333L12 6L10 4L3.86671 10.1333L3.33337 12.6667Z" stroke="#334155" stroke-width="1.8" stroke-linejoin="round"/>
-                                                <path d="M9.19995 4.79999L11.2 6.79999" stroke="#334155" stroke-width="1.8" stroke-linecap="round"/>
-                                            </svg>
-                                        </button>
-                                        <button class="table__button">
-                                            <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 16 16" fill="none">
-                                                <path d="M8.00003 5.13334C8.62596 5.13334 9.13337 4.62592 9.13337 4C9.13337 3.37408 8.62596 2.86667 8.00003 2.86667C7.37411 2.86667 6.8667 3.37408 6.8667 4C6.8667 4.62592 7.37411 5.13334 8.00003 5.13334Z" fill="#334155"/>
-                                                <path d="M8.00003 9.13334C8.62596 9.13334 9.13337 8.62592 9.13337 8C9.13337 7.37408 8.62596 6.86667 8.00003 6.86667C7.37411 6.86667 6.8667 7.37408 6.8667 8C6.8667 8.62592 7.37411 9.13334 8.00003 9.13334Z" fill="#334155"/>
-                                                <path d="M8.00003 13.1333C8.62596 13.1333 9.13337 12.6259 9.13337 12C9.13337 11.3741 8.62596 10.8667 8.00003 10.8667C7.37411 10.8667 6.8667 11.3741 6.8667 12C6.8667 12.6259 7.37411 13.1333 8.00003 13.1333Z" fill="#334155"/>
-                                            </svg>
-                                        </button>
-                                    </div>
-                                </td>
-                            </tr>
-                            <tr class="table__table-row">
-                                <td class="table__cell table__cell--id">1003</td>
-                                <td class="table__cell table__cell--client">Алексей Смирнов</td>
-                                <td class="table__cell">a.smirnov@example.com</td>
-                                <td class="table__cell">Поддержка</td>
-                                <td class="table__cell table__cell--status"><div class="table__status table__status--waiting">Ожидает</div></td>
-                                <td class="table__cell table__cell--amount">0 ₽</td>
-                                <td class="table__cell">14.06.2026 16:05</td>
-                                <td class="table__cell table__cell--sla">4 часа</td>
-                                <td class="table__cell">
-                                    <div class="table__button-container">
-                                        <button class="table__button">
-                                            <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 16 16" fill="none">
-                                                <path d="M3.33337 12.6667L5.86671 12.1333L12 6L10 4L3.86671 10.1333L3.33337 12.6667Z" stroke="#334155" stroke-width="1.8" stroke-linejoin="round"/>
-                                                <path d="M9.19995 4.79999L11.2 6.79999" stroke="#334155" stroke-width="1.8" stroke-linecap="round"/>
-                                            </svg>
-                                        </button>
-                                        <button class="table__button">
-                                            <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 16 16" fill="none">
-                                                <path d="M8.00003 5.13334C8.62596 5.13334 9.13337 4.62592 9.13337 4C9.13337 3.37408 8.62596 2.86667 8.00003 2.86667C7.37411 2.86667 6.8667 3.37408 6.8667 4C6.8667 4.62592 7.37411 5.13334 8.00003 5.13334Z" fill="#334155"/>
-                                                <path d="M8.00003 9.13334C8.62596 9.13334 9.13337 8.62592 9.13337 8C9.13337 7.37408 8.62596 6.86667 8.00003 6.86667C7.37411 6.86667 6.8667 7.37408 6.8667 8C6.8667 8.62592 7.37411 9.13334 8.00003 9.13334Z" fill="#334155"/>
-                                                <path d="M8.00003 13.1333C8.62596 13.1333 9.13337 12.6259 9.13337 12C9.13337 11.3741 8.62596 10.8667 8.00003 10.8667C7.37411 10.8667 6.8667 11.3741 6.8667 12C6.8667 12.6259 7.37411 13.1333 8.00003 13.1333Z" fill="#334155"/>
-                                            </svg>
-                                        </button>
-                                    </div>
-                                </td>
-                            </tr>
-                            <tr class="table__table-row">
-                                <td class="table__cell table__cell--id">1004</td>
-                                <td class="table__cell table__cell--client">Екатерина Кузнецова</td>
-                                <td class="table__cell">kuz@example.com</td>
-                                <td class="table__cell">Переезд</td>
-                                <td class="table__cell table__cell--status"><div class="table__status table__status--overdue">Просрочена</div></td>
-                                <td class="table__cell table__cell--amount">3 200 ₽</td>
-                                <td class="table__cell">15.06.2026 10:20</td>
-                                <td class="table__cell table__cell--sla">-1 день</td>
-                                <td class="table__cell">
-                                    <div class="table__button-container">
-                                        <button class="table__button">
-                                            <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 16 16" fill="none">
-                                                <path d="M3.33337 12.6667L5.86671 12.1333L12 6L10 4L3.86671 10.1333L3.33337 12.6667Z" stroke="#334155" stroke-width="1.8" stroke-linejoin="round"/>
-                                                <path d="M9.19995 4.79999L11.2 6.79999" stroke="#334155" stroke-width="1.8" stroke-linecap="round"/>
-                                            </svg>
-                                        </button>
-                                        <button class="table__button">
-                                            <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 16 16" fill="none">
-                                                <path d="M8.00003 5.13334C8.62596 5.13334 9.13337 4.62592 9.13337 4C9.13337 3.37408 8.62596 2.86667 8.00003 2.86667C7.37411 2.86667 6.8667 3.37408 6.8667 4C6.8667 4.62592 7.37411 5.13334 8.00003 5.13334Z" fill="#334155"/>
-                                                <path d="M8.00003 9.13334C8.62596 9.13334 9.13337 8.62592 9.13337 8C9.13337 7.37408 8.62596 6.86667 8.00003 6.86667C7.37411 6.86667 6.8667 7.37408 6.8667 8C6.8667 8.62592 7.37411 9.13334 8.00003 9.13334Z" fill="#334155"/>
-                                                <path d="M8.00003 13.1333C8.62596 13.1333 9.13337 12.6259 9.13337 12C9.13337 11.3741 8.62596 10.8667 8.00003 10.8667C7.37411 10.8667 6.8667 11.3741 6.8667 12C6.8667 12.6259 7.37411 13.1333 8.00003 13.1333Z" fill="#334155"/>
-                                            </svg>
-                                        </button>
-                                    </div>
-                                </td>
-                            </tr>
-                            <tr class="table__table-row">
-                                <td class="table__cell table__cell--id">1005</td>
-                                <td class="table__cell table__cell--client">Дмитрий Волков</td>
-                                <td class="table__cell">d.volkov@example.com</td>
-                                <td class="table__cell">Интернет + ТВ</td>
-                                <td class="table__cell table__cell--status"><div class="table__status table__status--active">Активна</div></td>
-                                <td class="table__cell table__cell--amount">15 100 ₽</td>
-                                <td class="table__cell">16.06.2026 08:55</td>
-                                <td class="table__cell table__cell--sla">Сегодня</td>
-                                <td class="table__cell">
-                                    <div class="table__button-container">
-                                        <button class="table__button">
-                                            <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 16 16" fill="none">
-                                                <path d="M3.33337 12.6667L5.86671 12.1333L12 6L10 4L3.86671 10.1333L3.33337 12.6667Z" stroke="#334155" stroke-width="1.8" stroke-linejoin="round"/>
-                                                <path d="M9.19995 4.79999L11.2 6.79999" stroke="#334155" stroke-width="1.8" stroke-linecap="round"/>
-                                            </svg>
-                                        </button>
-                                        <button class="table__button">
-                                            <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 16 16" fill="none">
-                                                <path d="M8.00003 5.13334C8.62596 5.13334 9.13337 4.62592 9.13337 4C9.13337 3.37408 8.62596 2.86667 8.00003 2.86667C7.37411 2.86667 6.8667 3.37408 6.8667 4C6.8667 4.62592 7.37411 5.13334 8.00003 5.13334Z" fill="#334155"/>
-                                                <path d="M8.00003 9.13334C8.62596 9.13334 9.13337 8.62592 9.13337 8C9.13337 7.37408 8.62596 6.86667 8.00003 6.86667C7.37411 6.86667 6.8667 7.37408 6.8667 8C6.8667 8.62592 7.37411 9.13334 8.00003 9.13334Z" fill="#334155"/>
-                                                <path d="M8.00003 13.1333C8.62596 13.1333 9.13337 12.6259 9.13337 12C9.13337 11.3741 8.62596 10.8667 8.00003 10.8667C7.37411 10.8667 6.8667 11.3741 6.8667 12C6.8667 12.6259 7.37411 13.1333 8.00003 13.1333Z" fill="#334155"/>
-                                            </svg>
-                                        </button>
-                                    </div>
-                                </td>
-                            </tr>
-                            <tr class="table__table-row">
-                                <td class="table__cell table__cell--id">1006</td>
-                                <td class="table__cell table__cell--client">Ольга Николаева</td>
-                                <td class="table__cell">olga.n@example.com</td>
-                                <td class="table__cell">Роутер</td>
-                                <td class="table__cell table__cell--status"><div class="table__status table__status--closed">Закрыта</div></td>
-                                <td class="table__cell table__cell--amount">5 600 ₽</td>
-                                <td class="table__cell">17.06.2026 14:33</td>
-                                <td class="table__cell table__cell--sla">—</td>
-                                <td class="table__cell">
-                                    <div class="table__button-container">
-                                        <button class="table__button">
-                                            <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 16 16" fill="none">
-                                                <path d="M3.33337 12.6667L5.86671 12.1333L12 6L10 4L3.86671 10.1333L3.33337 12.6667Z" stroke="#334155" stroke-width="1.8" stroke-linejoin="round"/>
-                                                <path d="M9.19995 4.79999L11.2 6.79999" stroke="#334155" stroke-width="1.8" stroke-linecap="round"/>
-                                            </svg>
-                                        </button>
-                                        <button class="table__button">
-                                            <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 16 16" fill="none">
-                                                <path d="M8.00003 5.13334C8.62596 5.13334 9.13337 4.62592 9.13337 4C9.13337 3.37408 8.62596 2.86667 8.00003 2.86667C7.37411 2.86667 6.8667 3.37408 6.8667 4C6.8667 4.62592 7.37411 5.13334 8.00003 5.13334Z" fill="#334155"/>
-                                                <path d="M8.00003 9.13334C8.62596 9.13334 9.13337 8.62592 9.13337 8C9.13337 7.37408 8.62596 6.86667 8.00003 6.86667C7.37411 6.86667 6.8667 7.37408 6.8667 8C6.8667 8.62592 7.37411 9.13334 8.00003 9.13334Z" fill="#334155"/>
-                                                <path d="M8.00003 13.1333C8.62596 13.1333 9.13337 12.6259 9.13337 12C9.13337 11.3741 8.62596 10.8667 8.00003 10.8667C7.37411 10.8667 6.8667 11.3741 6.8667 12C6.8667 12.6259 7.37411 13.1333 8.00003 13.1333Z" fill="#334155"/>
-                                            </svg>
-                                        </button>
-                                    </div>
-                                </td>
-                            </tr>
-                            <tr class="table__table-row">
-                                <td class="table__cell table__cell--id">1007</td>
-                                <td class="table__cell table__cell--client">Сергей Морозов</td>
-                                <td class="table__cell">morozov@example.com</td>
-                                <td class="table__cell">Подключение</td>
-                                <td class="table__cell table__cell--status"><div class="table__status table__status--in-progress">В работе</div></td>
-                                <td class="table__cell table__cell--amount">10 300 ₽</td>
-                                <td class="table__cell">18.06.2026 09:40</td>
-                                <td class="table__cell table__cell--sla">1 день</td>
-                                <td class="table__cell">
-                                    <div class="table__button-container">
-                                        <button class="table__button">
-                                            <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 16 16" fill="none">
-                                                <path d="M3.33337 12.6667L5.86671 12.1333L12 6L10 4L3.86671 10.1333L3.33337 12.6667Z" stroke="#334155" stroke-width="1.8" stroke-linejoin="round"/>
-                                                <path d="M9.19995 4.79999L11.2 6.79999" stroke="#334155" stroke-width="1.8" stroke-linecap="round"/>
-                                            </svg>
-                                        </button>
-                                        <button class="table__button">
-                                            <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 16 16" fill="none">
-                                                <path d="M8.00003 5.13334C8.62596 5.13334 9.13337 4.62592 9.13337 4C9.13337 3.37408 8.62596 2.86667 8.00003 2.86667C7.37411 2.86667 6.8667 3.37408 6.8667 4C6.8667 4.62592 7.37411 5.13334 8.00003 5.13334Z" fill="#334155"/>
-                                                <path d="M8.00003 9.13334C8.62596 9.13334 9.13337 8.62592 9.13337 8C9.13337 7.37408 8.62596 6.86667 8.00003 6.86667C7.37411 6.86667 6.8667 7.37408 6.8667 8C6.8667 8.62592 7.37411 9.13334 8.00003 9.13334Z" fill="#334155"/>
-                                                <path d="M8.00003 13.1333C8.62596 13.1333 9.13337 12.6259 9.13337 12C9.13337 11.3741 8.62596 10.8667 8.00003 10.8667C7.37411 10.8667 6.8667 11.3741 6.8667 12C6.8667 12.6259 7.37411 13.1333 8.00003 13.1333Z" fill="#334155"/>
-                                            </svg>
-                                        </button>
-                                    </div>
-                                </td>
-                            </tr>
-                            <tr class="table__table-row">
-                                <td class="table__cell table__cell--id">1008</td>
-                                <td class="table__cell table__cell--client">Анна Васильева</td>
-                                <td class="table__cell">anna.v@example.com</td>
-                                <td class="table__cell">Техник</td>
-                                <td class="table__cell table__cell--status"><div class="table__status table__status--waiting">Ожидает</div></td>
-                                <td class="table__cell table__cell--amount">1 900 ₽</td>
-                                <td class="table__cell">19.06.2026 12:22</td>
-                                <td class="table__cell table__cell--sla">3 часа</td>
-                                <td class="table__cell">
-                                    <div class="table__button-container">
-                                        <button class="table__button">
-                                            <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 16 16" fill="none">
-                                                <path d="M3.33337 12.6667L5.86671 12.1333L12 6L10 4L3.86671 10.1333L3.33337 12.6667Z" stroke="#334155" stroke-width="1.8" stroke-linejoin="round"/>
-                                                <path d="M9.19995 4.79999L11.2 6.79999" stroke="#334155" stroke-width="1.8" stroke-linecap="round"/>
-                                            </svg>
-                                        </button>
-                                        <button class="table__button">
-                                            <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 16 16" fill="none">
-                                                <path d="M8.00003 5.13334C8.62596 5.13334 9.13337 4.62592 9.13337 4C9.13337 3.37408 8.62596 2.86667 8.00003 2.86667C7.37411 2.86667 6.8667 3.37408 6.8667 4C6.8667 4.62592 7.37411 5.13334 8.00003 5.13334Z" fill="#334155"/>
-                                                <path d="M8.00003 9.13334C8.62596 9.13334 9.13337 8.62592 9.13337 8C9.13337 7.37408 8.62596 6.86667 8.00003 6.86667C7.37411 6.86667 6.8667 7.37408 6.8667 8C6.8667 8.62592 7.37411 9.13334 8.00003 9.13334Z" fill="#334155"/>
-                                                <path d="M8.00003 13.1333C8.62596 13.1333 9.13337 12.6259 9.13337 12C9.13337 11.3741 8.62596 10.8667 8.00003 10.8667C7.37411 10.8667 6.8667 11.3741 6.8667 12C6.8667 12.6259 7.37411 13.1333 8.00003 13.1333Z" fill="#334155"/>
-                                            </svg>
-                                        </button>
-                                    </div>
-                                </td>
-                            </tr> -->
                         </tbody>
                     </table>
                 </div>
                 <div class="footer-container">
                     <div class="footer-container__page-block">
-                        <span>Всего: 128</span>
+                        <span id="applications-total">Всего: 128</span>
                         <div class="footer-container__select-block">
                             <label for="table-button">Строк на странице:
                             </label>
                             <select class="footer-container__count-page">
+                                <option value="5">5</option>
                                 <option value="10">10</option>
-                                <option value="15">15</option>
                                 <option value="20">20</option>
-                                <option value="25">25</option>
-                                <option value="30">30</option>
-                                <option value="все">все</option>
+                                <option value="Все">Все</option>
                             </select>
                         </div>
                     </div>

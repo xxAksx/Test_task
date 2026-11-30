@@ -87,6 +87,8 @@
         }   
     } 
     &__th {
+        border-top-left-radius: 10px;
+        border-top-right-radius: 10px;
         position: sticky;
         background: #F8FAFC;
         height: 44px;

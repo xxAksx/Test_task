@@ -288,72 +288,97 @@ const applications = {
         "sla": "Сегодня"
     }
 }
-let appCount = 32;
-
-// const saveData = () => {
-//   localStorage.setItem("applications", JSON.stringify(applications));
-// };
-
-// saveData();
-
-// const stored = localStorage.getItem("applications");
-
-// if (stored) {
-//   const user = JSON.parse(stored);
-//   console.log(user[1001]);
-//   console.log(user[1001]["name"]);
-// }
-const statuses = {
-    active: "active",
-    "in-progress": "in-progress",
-    waiting: "waiting",
-    closed: "closed",
-    overdue: "overdue"
-}
-
-const tbody = document.getElementById('tbody')
-let appId = 1000
-
-const getApp = () => {
-    for (i = 1; i <= appCount; i++) {
-        let appId = 1000
-        appId += i
-        if (applications[appId]["status"] === "Активна") {
-            tbody.innerHTML += `<tr class="table__table-row"><td class="table__cell table__cell--id">${appId}</td><td class="table__cell table__cell--client">${applications[appId]["name"]}</td><td class="table__cell">${applications[appId]["email"]}</td><td class="table__cell">${applications[appId]["service"]}</td><td class="table__cell table__cell--status"><div class="table__status table__status--${statuses.active}">${applications[appId]["status"]}</div></td><td class="table__cell table__cell--amount">${applications[appId]["summ"]}</td><td class="table__cell">${applications[appId]["date"]}</td><td class="table__cell table__cell--sla">${applications[appId]["sla"]}</td><td class="table__cell"><div class="table__button-container"><button class="table__button"><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M3.33337 12.6667L5.86671 12.1333L12 6L10 4L3.86671 10.1333L3.33337 12.6667Z" stroke="#334155" stroke-width="1.8" stroke-linejoin="round"/><path d="M9.19995 4.79999L11.2 6.79999" stroke="#334155" stroke-width="1.8" stroke-linecap="round"/></svg></button><button class="table__button"><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M8.00003 5.13334C8.62596 5.13334 9.13337 4.62592 9.13337 4C9.13337 3.37408 8.62596 2.86667 8.00003 2.86667C7.37411 2.86667 6.8667 3.37408 6.8667 4C6.8667 4.62592 7.37411 5.13334 8.00003 5.13334Z" fill="#334155"/><path d="M8.00003 9.13334C8.62596 9.13334 9.13337 8.62592 9.13337 8C9.13337 7.37408 8.62596 6.86667 8.00003 6.86667C7.37411 6.86667 6.8667 7.37408 6.8667 8C6.8667 8.62592 7.37411 9.13334 8.00003 9.13334Z" fill="#334155"/><path d="M8.00003 13.1333C8.62596 13.1333 9.13337 12.6259 9.13337 12C9.13337 11.3741 8.62596 10.8667 8.00003 10.8667C7.37411 10.8667 6.8667 11.3741 6.8667 12C6.8667 12.6259 7.37411 13.1333 8.00003 13.1333Z" fill="#334155"/></svg></button></div></td></tr>`
-        }
-        else if (applications[appId]["status"] === "В работе") {
-            tbody.innerHTML += `<tr class="table__table-row"><td class="table__cell table__cell--id">${appId}</td><td class="table__cell table__cell--client">${applications[appId]["name"]}</td><td class="table__cell">${applications[appId]["email"]}</td><td class="table__cell">${applications[appId]["service"]}</td><td class="table__cell table__cell--status"><div class="table__status table__status--${statuses["in-progress"]}">${applications[appId]["status"]}</div></td><td class="table__cell table__cell--amount">${applications[appId]["summ"]}</td><td class="table__cell">${applications[appId]["date"]}</td><td class="table__cell table__cell--sla">${applications[appId]["sla"]}</td><td class="table__cell"><div class="table__button-container"><button class="table__button"><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M3.33337 12.6667L5.86671 12.1333L12 6L10 4L3.86671 10.1333L3.33337 12.6667Z" stroke="#334155" stroke-width="1.8" stroke-linejoin="round"/><path d="M9.19995 4.79999L11.2 6.79999" stroke="#334155" stroke-width="1.8" stroke-linecap="round"/></svg></button><button class="table__button"><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M8.00003 5.13334C8.62596 5.13334 9.13337 4.62592 9.13337 4C9.13337 3.37408 8.62596 2.86667 8.00003 2.86667C7.37411 2.86667 6.8667 3.37408 6.8667 4C6.8667 4.62592 7.37411 5.13334 8.00003 5.13334Z" fill="#334155"/><path d="M8.00003 9.13334C8.62596 9.13334 9.13337 8.62592 9.13337 8C9.13337 7.37408 8.62596 6.86667 8.00003 6.86667C7.37411 6.86667 6.8667 7.37408 6.8667 8C6.8667 8.62592 7.37411 9.13334 8.00003 9.13334Z" fill="#334155"/><path d="M8.00003 13.1333C8.62596 13.1333 9.13337 12.6259 9.13337 12C9.13337 11.3741 8.62596 10.8667 8.00003 10.8667C7.37411 10.8667 6.8667 11.3741 6.8667 12C6.8667 12.6259 7.37411 13.1333 8.00003 13.1333Z" fill="#334155"/></svg></button></div></td></tr>`
-        }
-        else if (applications[appId]["status"] === "Ожидает") {
-            tbody.innerHTML += `<tr class="table__table-row"><td class="table__cell table__cell--id">${appId}</td><td class="table__cell table__cell--client">${applications[appId]["name"]}</td><td class="table__cell">${applications[appId]["email"]}</td><td class="table__cell">${applications[appId]["service"]}</td><td class="table__cell table__cell--status"><div class="table__status table__status--${statuses.waiting}">${applications[appId]["status"]}</div></td><td class="table__cell table__cell--amount">${applications[appId]["summ"]}</td><td class="table__cell">${applications[appId]["date"]}</td><td class="table__cell table__cell--sla">${applications[appId]["sla"]}</td><td class="table__cell"><div class="table__button-container"><button class="table__button"><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M3.33337 12.6667L5.86671 12.1333L12 6L10 4L3.86671 10.1333L3.33337 12.6667Z" stroke="#334155" stroke-width="1.8" stroke-linejoin="round"/><path d="M9.19995 4.79999L11.2 6.79999" stroke="#334155" stroke-width="1.8" stroke-linecap="round"/></svg></button><button class="table__button"><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M8.00003 5.13334C8.62596 5.13334 9.13337 4.62592 9.13337 4C9.13337 3.37408 8.62596 2.86667 8.00003 2.86667C7.37411 2.86667 6.8667 3.37408 6.8667 4C6.8667 4.62592 7.37411 5.13334 8.00003 5.13334Z" fill="#334155"/><path d="M8.00003 9.13334C8.62596 9.13334 9.13337 8.62592 9.13337 8C9.13337 7.37408 8.62596 6.86667 8.00003 6.86667C7.37411 6.86667 6.8667 7.37408 6.8667 8C6.8667 8.62592 7.37411 9.13334 8.00003 9.13334Z" fill="#334155"/><path d="M8.00003 13.1333C8.62596 13.1333 9.13337 12.6259 9.13337 12C9.13337 11.3741 8.62596 10.8667 8.00003 10.8667C7.37411 10.8667 6.8667 11.3741 6.8667 12C6.8667 12.6259 7.37411 13.1333 8.00003 13.1333Z" fill="#334155"/></svg></button></div></td></tr>`
-        }
-        else if (applications[appId]["status"] === "Закрыта") {
-            tbody.innerHTML += `<tr class="table__table-row"><td class="table__cell table__cell--id">${appId}</td><td class="table__cell table__cell--client">${applications[appId]["name"]}</td><td class="table__cell">${applications[appId]["email"]}</td><td class="table__cell">${applications[appId]["service"]}</td><td class="table__cell table__cell--status"><div class="table__status table__status--${statuses.closed}">${applications[appId]["status"]}</div></td><td class="table__cell table__cell--amount">${applications[appId]["summ"]}</td><td class="table__cell">${applications[appId]["date"]}</td><td class="table__cell table__cell--sla">${applications[appId]["sla"]}</td><td class="table__cell"><div class="table__button-container"><button class="table__button"><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M3.33337 12.6667L5.86671 12.1333L12 6L10 4L3.86671 10.1333L3.33337 12.6667Z" stroke="#334155" stroke-width="1.8" stroke-linejoin="round"/><path d="M9.19995 4.79999L11.2 6.79999" stroke="#334155" stroke-width="1.8" stroke-linecap="round"/></svg></button><button class="table__button"><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M8.00003 5.13334C8.62596 5.13334 9.13337 4.62592 9.13337 4C9.13337 3.37408 8.62596 2.86667 8.00003 2.86667C7.37411 2.86667 6.8667 3.37408 6.8667 4C6.8667 4.62592 7.37411 5.13334 8.00003 5.13334Z" fill="#334155"/><path d="M8.00003 9.13334C8.62596 9.13334 9.13337 8.62592 9.13337 8C9.13337 7.37408 8.62596 6.86667 8.00003 6.86667C7.37411 6.86667 6.8667 7.37408 6.8667 8C6.8667 8.62592 7.37411 9.13334 8.00003 9.13334Z" fill="#334155"/><path d="M8.00003 13.1333C8.62596 13.1333 9.13337 12.6259 9.13337 12C9.13337 11.3741 8.62596 10.8667 8.00003 10.8667C7.37411 10.8667 6.8667 11.3741 6.8667 12C6.8667 12.6259 7.37411 13.1333 8.00003 13.1333Z" fill="#334155"/></svg></button></div></td></tr>`
-        }
-        else if (applications[appId]["status"] === "Просрочена") {
-            tbody.innerHTML += `<tr class="table__table-row"><td class="table__cell table__cell--id">${appId}</td><td class="table__cell table__cell--client">${applications[appId]["name"]}</td><td class="table__cell">${applications[appId]["email"]}</td><td class="table__cell">${applications[appId]["service"]}</td><td class="table__cell table__cell--status"><div class="table__status table__status--${statuses.overdue}">${applications[appId]["status"]}</div></td><td class="table__cell table__cell--amount">${applications[appId]["summ"]}</td><td class="table__cell">${applications[appId]["date"]}</td><td class="table__cell table__cell--sla">${applications[appId]["sla"]}</td><td class="table__cell"><div class="table__button-container"><button class="table__button"><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M3.33337 12.6667L5.86671 12.1333L12 6L10 4L3.86671 10.1333L3.33337 12.6667Z" stroke="#334155" stroke-width="1.8" stroke-linejoin="round"/><path d="M9.19995 4.79999L11.2 6.79999" stroke="#334155" stroke-width="1.8" stroke-linecap="round"/></svg></button><button class="table__button"><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M8.00003 5.13334C8.62596 5.13334 9.13337 4.62592 9.13337 4C9.13337 3.37408 8.62596 2.86667 8.00003 2.86667C7.37411 2.86667 6.8667 3.37408 6.8667 4C6.8667 4.62592 7.37411 5.13334 8.00003 5.13334Z" fill="#334155"/><path d="M8.00003 9.13334C8.62596 9.13334 9.13337 8.62592 9.13337 8C9.13337 7.37408 8.62596 6.86667 8.00003 6.86667C7.37411 6.86667 6.8667 7.37408 6.8667 8C6.8667 8.62592 7.37411 9.13334 8.00003 9.13334Z" fill="#334155"/><path d="M8.00003 13.1333C8.62596 13.1333 9.13337 12.6259 9.13337 12C9.13337 11.3741 8.62596 10.8667 8.00003 10.8667C7.37411 10.8667 6.8667 11.3741 6.8667 12C6.8667 12.6259 7.37411 13.1333 8.00003 13.1333Z" fill="#334155"/></svg></button></div></td></tr>`
-        }
-        else {
-            console.log("error")
-        }
-    }
-}
-
-const connect = document.getElementById('connect');
-const delay = (ms) => new Promise(res => setTimeout(res, ms));
-
-const connectToServer = async () => {
-    tbody.innerHTML = '';
-    await delay(400);
-    await getApp();
-
-    // сохраняем готовый HTML таблицы
-    localStorage.setItem('appHtml', tbody.innerHTML);
+const statusModifier = {
+    "Активна": "active",
+    "В работе": "in-progress",
+    "Ожидает": "waiting",
+    "Закрыта": "closed",
+    "Просрочена": "overdue"
 };
 
-// при загрузке
-window.addEventListener('DOMContentLoaded', () => {
-    const savedHtml = localStorage.getItem('appHtml');
-    if (savedHtml) tbody.innerHTML = savedHtml;
+const tbody = document.getElementById("tbody");
+const totalLabel = document.getElementById("applications-total");
+const filtersForm = document.getElementById("filters-form");
+const searchInput = document.getElementById("search");
+const statusSelect = document.getElementById("status");
+const serviceSelect = document.getElementById("type-service");
+const periodInput = document.getElementById("period");
+const managerSelect = document.getElementById("manager");
+const resetButton = document.getElementById("reset-filters");
+const connect = document.getElementById("connect");
+
+const rowActions = `<div class="table__button-container"><button class="table__button" type="button"><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M3.33337 12.6667L5.86671 12.1333L12 6L10 4L3.86671 10.1333L3.33337 12.6667Z" stroke="#334155" stroke-width="1.8" stroke-linejoin="round"/><path d="M9.19995 4.79999L11.2 6.79999" stroke="#334155" stroke-width="1.8" stroke-linecap="round"/></svg></button><button class="table__button" type="button"><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M8.00003 5.13334C8.62596 5.13334 9.13337 4.62592 9.13337 4C9.13337 3.37408 8.62596 2.86667 8.00003 2.86667C7.37411 2.86667 6.8667 3.37408 6.8667 4C6.8667 4.62592 7.37411 5.13334 8.00003 5.13334Z" fill="#334155"/><path d="M8.00003 9.13334C8.62596 9.13334 9.13337 8.62592 9.13337 8C9.13337 7.37408 8.62596 6.86667 8.00003 6.86667C7.37411 6.86667 6.8667 7.37408 6.8667 8C6.8667 8.62592 7.37411 9.13334 8.00003 9.13334Z" fill="#334155"/><path d="M8.00003 13.1333C8.62596 13.1333 9.13337 12.6259 9.13337 12C9.13337 11.3741 8.62596 10.8667 8.00003 10.8667C7.37411 10.8667 6.8667 11.3741 6.8667 12C6.8667 12.6259 7.37411 13.1333 8.00003 13.1333Z" fill="#334155"/></svg></button></div>`;
+let connected = localStorage.getItem("connected") === "1" || Boolean(localStorage.getItem("appHtml"));
+const normalizeStatus = (value) => (value === "Активно" ? "Активна" : value);
+const matchesFilters = (application) => {
+    const query = searchInput.value.trim().toLowerCase();
+    if (query) {
+        const name = application.name.toLowerCase();
+        const email = application.email.toLowerCase();
+        if (!name.includes(query) && !email.includes(query)) return false;
+    }
+    if (statusSelect.value !== "Все" && application.status !== normalizeStatus(statusSelect.value)) {
+        return false;
+    }
+    if (serviceSelect.value !== "Все" && !application.service.toLowerCase().includes(serviceSelect.value.toLowerCase())) {
+        return false;
+    }
+    if (periodInput.value && application.date !== periodInput.value) {
+        return false;
+    }
+    return true;
+};
+
+const renderRow = (id, application) => {
+    const modifier = statusModifier[application.status] || "active";
+    return `<tr class="table__table-row"><td class="table__cell table__cell--id">${id}</td><td class="table__cell table__cell--client">${application.name}</td><td class="table__cell">${application.email}</td><td class="table__cell">${application.service}</td><td class="table__cell table__cell--status"><div class="table__status table__status--${modifier}">${application.status}</div></td><td class="table__cell table__cell--amount">${application.summ}</td><td class="table__cell">${application.date}</td><td class="table__cell table__cell--sla">${application.sla}</td><td class="table__cell">${rowActions}</td></tr>`;
+};
+const renderTable = () => {
+    const rows = Object.entries(applications).filter(([, application]) => matchesFilters(application));
+    totalLabel.textContent = `Всего: ${rows.length}`;
+    if (!rows.length) {
+        tbody.innerHTML = `<tr class="table__table-row"><td class="table__cell" colspan="9">Ничего не найдено</td></tr>`;
+        return;
+    }
+    tbody.innerHTML = rows.map(([id, application]) => renderRow(id, application)).join("");
+};
+const applyFilters = () => {
+    if (!connected) return;
+    renderTable();
+};
+const resetFilters = () => {
+    searchInput.value = "";
+    statusSelect.value = "Все";
+    serviceSelect.value = "Все";
+    periodInput.value = "";
+    managerSelect.value = "Все";
+    applyFilters();
+};
+const delay = (ms) => new Promise((resolve) => setTimeout(resolve, ms));
+
+
+const connectToServer = async () => {
+    tbody.innerHTML = "";
+    await delay(400);
+    connected = true;
+    localStorage.setItem("connected", "1");
+    localStorage.removeItem("appHtml");
+    renderTable();
+};
+
+filtersForm.addEventListener("submit", (event) => {
+    event.preventDefault();
+    applyFilters();
 });
-connect.addEventListener('click', connectToServer);
+
+searchInput.addEventListener("input", applyFilters);
+statusSelect.addEventListener("change", applyFilters);
+serviceSelect.addEventListener("change", applyFilters);
+periodInput.addEventListener("change", applyFilters);
+resetButton.addEventListener("click", resetFilters);
+window.addEventListener("DOMContentLoaded", () => {
+    if (!connected) return;
+    localStorage.setItem("connected", "1");
+    renderTable();
+});
+if (connect) connect.addEventListener("click", connectToServer);
