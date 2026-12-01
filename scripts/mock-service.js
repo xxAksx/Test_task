@@ -333,25 +333,139 @@ const renderRow = (id, application) => {
     const modifier = statusModifier[application.status] || "active";
     return `<tr class="table__table-row"><td class="table__cell table__cell--id">${id}</td><td class="table__cell table__cell--client">${application.name}</td><td class="table__cell">${application.email}</td><td class="table__cell">${application.service}</td><td class="table__cell table__cell--status"><div class="table__status table__status--${modifier}">${application.status}</div></td><td class="table__cell table__cell--amount">${application.summ}</td><td class="table__cell">${application.date}</td><td class="table__cell table__cell--sla">${application.sla}</td><td class="table__cell">${rowActions}</td></tr>`;
 };
-const renderTable = () => {
-    const rows = Object.entries(applications).filter(([, application]) => matchesFilters(application));
-    totalLabel.textContent = `Всего: ${rows.length}`;
-    if (!rows.length) {
-        tbody.innerHTML = `<tr class="table__table-row"><td class="table__cell" colspan="9">Ничего не найдено</td></tr>`;
+
+const paginator = document.getElementById("paginator");
+const pageSizeSelect = document.getElementById("page-size");
+
+const pagination = {
+    page: 1,
+    pageSize: Number(pageSizeSelect?.value) || 10
+};
+
+// --- данные с учётом фильтров ---
+const getFilteredEntries = () => {
+    const source = applications.ID ?? applications;
+    return Object.entries(source).filter(([, application]) => matchesFilters(application));
+};
+
+// --- рендер пагинатора ---
+const getPageList = (current, total) => {
+    // Возвращает массив номеров и "..." для отображения
+    if (total <= 7) {
+        return Array.from({ length: total }, (_, i) => i + 1);
+    }
+    const pages = new Set([1, total, current, current - 1, current + 1]);
+    const sorted = [...pages].filter((p) => p >= 1 && p <= total).sort((a, b) => a - b);
+    const result = [];
+    let prev = 0;
+    for (const p of sorted) {
+        if (prev && p - prev > 1) result.push("...");
+        result.push(p);
+        prev = p;
+    }
+    return result;
+};
+
+const renderPaginator = (totalPages) => {
+    if (!paginator) return;
+
+    if (totalPages <= 1) {
+        paginator.innerHTML = "";
         return;
     }
-    tbody.innerHTML = rows.map(([id, application]) => renderRow(id, application)).join("");
+
+    const { page } = pagination;
+    const pageList = getPageList(page, totalPages);
+
+    const buttons = [];
+    buttons.push(`<button class="paginator__button" data-page="first" ${page === 1 ? "disabled" : ""}>‹‹</button>`);
+    buttons.push(`<button class="paginator__button" data-page="prev" ${page === 1 ? "disabled" : ""}>‹</button>`);
+
+    for (const item of pageList) {
+        if (item === "...") {
+            buttons.push(`<button class="paginator__button paginator__button--dots" disabled>...</button>`);
+        } else {
+            const active = item === page ? " paginator__button--active" : "";
+            buttons.push(`<button class="paginator__button${active}" data-page="${item}">${item}</button>`);
+        }
+    }
+
+    buttons.push(`<button class="paginator__button" data-page="next" ${page === totalPages ? "disabled" : ""}>›</button>`);
+    buttons.push(`<button class="paginator__button" data-page="last" ${page === totalPages ? "disabled" : ""}>››</button>`);
+
+    paginator.innerHTML = buttons.join("");
 };
+
+// --- рендер таблицы с пагинацией ---
+const renderTable = () => {
+    const rows = getFilteredEntries();
+    totalLabel.textContent = `Всего: ${rows.length}`;
+
+    const { pageSize } = pagination;
+    const totalPages = Math.max(1, Math.ceil(rows.length / pageSize));
+
+    // если текущая страница вышла за пределы — корректируем
+    if (pagination.page > totalPages) pagination.page = totalPages;
+    if (pagination.page < 1) pagination.page = 1;
+
+    const start = (pagination.page - 1) * pageSize;
+    const pageRows = rows.slice(start, start + pageSize);
+
+    if (!pageRows.length) {
+        tbody.innerHTML = `<tr class="table__table-row"><td class="table__cell" colspan="9">Ничего не найдено</td></tr>`;
+        renderPaginator(totalPages);
+        return;
+    }
+
+    tbody.innerHTML = pageRows
+        .map(([id, application]) => renderRow(id, application))
+        .join("");
+
+    renderPaginator(totalPages);
+};
+
 const applyFilters = () => {
     if (!connected) return;
+    pagination.page = 1;
     renderTable();
 };
+
+// клик по пагинатору (делегирование)
+if (paginator) {
+    paginator.addEventListener("click", (event) => {
+        const button = event.target.closest("button[data-page]");
+        if (!button || button.disabled) return;
+
+        const rows = getFilteredEntries();
+        const totalPages = Math.max(1, Math.ceil(rows.length / pagination.pageSize));
+        const value = button.dataset.page;
+
+        if (value === "first") pagination.page = 1;
+        else if (value === "prev") pagination.page = Math.max(1, pagination.page - 1);
+        else if (value === "next") pagination.page = Math.min(totalPages, pagination.page + 1);
+        else if (value === "last") pagination.page = totalPages;
+        else pagination.page = Number(value);
+
+        renderTable();
+    });
+}
+
+// смена размера страницы
+if (pageSizeSelect) {
+    pageSizeSelect.addEventListener("change", () => {
+        pagination.pageSize = Number(pageSizeSelect.value) || 10;
+        pagination.page = 1;
+        renderTable();
+    });
+}
+
 const resetFilters = () => {
     searchInput.value = "";
     statusSelect.value = "Все";
     serviceSelect.value = "Все";
     periodInput.value = "";
     managerSelect.value = "Все";
+    pagination.page = 1;
     applyFilters();
 };
 const delay = (ms) => new Promise((resolve) => setTimeout(resolve, ms));

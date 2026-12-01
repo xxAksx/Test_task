@@ -274,27 +274,14 @@
                         <div class="footer-container__select-block">
                             <label for="table-button">Строк на странице:
                             </label>
-                            <select class="footer-container__count-page">
+                            <select class="footer-container__count-page" id="page-size">
                                 <option value="5">5</option>
-                                <option value="10">10</option>
+                                <option value="10" selected>10</option>
                                 <option value="20">20</option>
-                                <option value="Все">Все</option>
                             </select>
                         </div>
                     </div>
-                    <div class="paginator">
-                        <button class="paginator__button">‹‹</button>
-                        <button class="paginator__button">‹</button>
-                        <button class="paginator__button">1</button>
-                        <button class="paginator__button">2</button>
-                        <button class="paginator__button">3</button>
-                        <button class="paginator__button">4</button>
-                        <button class="paginator__button">5</button>
-                        <button class="paginator__button">...</button>
-                        <button class="paginator__button">13</button>
-                        <button class="paginator__button">›</button>
-                        <button class="paginator__button">››</button>
-                    </div>
+                    <div class="paginator" id="paginator"></div>
                 </div>
             </div>
         </main>
