@@ -382,3 +382,53 @@ window.addEventListener("DOMContentLoaded", () => {
     renderTable();
 });
 if (connect) connect.addEventListener("click", connectToServer);
+
+const exportButton = document.getElementById("export-button");
+
+const CSV_DELIMITER = ";";
+const CSV_HEADERS = [
+    "№", "Клиент", "Email", "Услуга", "Статус", "Сумма", "Дата создания", "SLA"
+];
+
+const escapeCsvValue = (value) => {
+    const str = String(value ?? "");
+    if (/[";\n\r]/.test(str)) {
+        return `"${str.replace(/"/g, '""')}"`;
+    }
+    return str;
+};
+
+const exportToCsv = () => {
+    const source = applications.ID ?? applications;
+    const rows = Object.entries(source).filter(([, application]) => matchesFilters(application));
+
+    if (!rows.length) {
+        alert("Нет заявок, подходящих под текущие фильтры.");
+        return;
+    }
+
+    const csvLines = [
+        CSV_HEADERS.map(escapeCsvValue).join(CSV_DELIMITER),
+        ...rows.map(([id, application]) =>
+            [id, application.name, application.email, application.service,
+             application.status, application.summ, application.date, application.sla]
+                .map(escapeCsvValue)
+                .join(CSV_DELIMITER)
+        )
+    ];
+
+    const csvContent = "\uFEFF" + csvLines.join("\r\n");
+    const blob = new Blob([csvContent], { type: "text/csv;charset=utf-8;" });
+    const url = URL.createObjectURL(blob);
+
+    const date = new Date().toISOString().slice(0, 10);
+    const link = document.createElement("a");
+    link.href = url;
+    link.download = `заявки_${date}.csv`;
+    document.body.appendChild(link);
+    link.click();
+    document.body.removeChild(link);
+    URL.revokeObjectURL(url);
+};
+
+if (exportButton) exportButton.addEventListener("click", exportToCsv);
