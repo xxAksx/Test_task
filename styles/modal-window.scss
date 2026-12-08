@@ -1,5 +1,9 @@
 @use 'variables.scss' as *;
 
+@keyframes modal-spin {
+    to { transform: rotate(360deg); }
+}
+
 body.modal-open {
     overflow: hidden;
 }
@@ -81,6 +85,11 @@ body.modal-open {
     &:hover {
         background-color: #F1F5F9;
     }
+
+    &:disabled {
+        opacity: 0.5;
+        cursor: default;
+    }
 }
 
 .modal-window__content {
@@ -130,6 +139,11 @@ body.modal-open {
 
     &:not(&--active):hover {
         background: #F1F5F9;
+    }
+
+    &:disabled {
+        opacity: 0.6;
+        cursor: default;
     }
 }
 
@@ -187,6 +201,7 @@ body.modal-open {
     display: flex;
     flex-direction: column;
     gap: 5px;
+    position: relative;
 
     &--full {
         grid-column: 1 / -1;
@@ -217,13 +232,18 @@ body.modal-open {
     font-size: 14px;
     font-weight: 400;
     line-height: 18px;
-    transition: border-color 0.2s, background-color 0.2s;
+    transition: border-color 0.2s, background-color 0.2s, box-shadow 0.2s;
 
     &:hover,
     &:focus {
         outline: none;
         border-color: #93C5FD;
         background-color: #FAFBFD;
+    }
+
+    &:disabled {
+        opacity: 0.7;
+        cursor: default;
     }
 }
 
@@ -263,6 +283,32 @@ body.modal-open {
     resize: vertical;
 }
 
+/* --- Состояния валидации --- */
+.modal-window__field--invalid {
+    .modal-window__input,
+    .modal-window__select,
+    .modal-window__textarea {
+        border-color: $danger-color-text;
+        background-color: $danger-color-background;
+
+        &:hover,
+        &:focus {
+            border-color: $danger-color-text;
+            background-color: $danger-color-background;
+            box-shadow: 0 0 0 3px rgba(220, 38, 38, 0.12);
+        }
+    }
+}
+
+.modal-window__error {
+    color: $danger-color-text;
+    font-size: 12px;
+    font-weight: 500;
+    line-height: 16px;
+    margin-top: 2px;
+}
+
+/* --- Алерт --- */
 .modal-window__alert {
     display: flex;
     gap: 12px;
@@ -297,6 +343,7 @@ body.modal-open {
     line-height: 17px;
 }
 
+/* --- Футер и кнопки --- */
 .modal-window__footer {
     display: flex;
     justify-content: flex-end;
@@ -309,6 +356,7 @@ body.modal-open {
     display: flex;
     align-items: center;
     justify-content: center;
+    gap: 8px;
     min-width: 108px;
     height: 40px;
     padding: 0 18px;
@@ -318,14 +366,14 @@ body.modal-open {
     font-weight: 600;
     line-height: 19px;
     cursor: pointer;
-    transition: background-color 0.2s, border-color 0.2s, color 0.2s;
+    transition: background-color 0.2s, border-color 0.2s, color 0.2s, opacity 0.2s;
 
     &--secondary {
         border: 1px solid #DBE3EF;
         background: $secondary-color;
         color: #334155;
 
-        &:hover {
+        &:hover:not(:disabled) {
             background: #F8FAFC;
             border-color: #CBD5E1;
         }
@@ -336,9 +384,28 @@ body.modal-open {
         background: $primary-color;
         color: $secondary-color;
 
-        &:hover {
+        &:hover:not(:disabled) {
             background: #1D4ED8;
             border-color: #1D4ED8;
         }
+
+        &:disabled {
+            opacity: 0.6;
+            cursor: progress;
+        }
+    }
+
+    &--loading {
+        cursor: progress;
+    }
+
+    &--loading::before {
+        content: "";
+        width: 14px;
+        height: 14px;
+        border-radius: 50%;
+        border: 2px solid rgba(255, 255, 255, 0.45);
+        border-top-color: #FFF;
+        animation: modal-spin 0.7s linear infinite;
     }
 }

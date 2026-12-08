@@ -288,6 +288,7 @@ const applications = {
         "sla": "Сегодня"
     }
 }
+
 const statusModifier = {
     "Активна": "active",
     "В работе": "in-progress",
@@ -296,6 +297,7 @@ const statusModifier = {
     "Просрочена": "overdue"
 };
 
+// ---------- DOM ----------
 const tbody = document.getElementById("tbody");
 const totalLabel = document.getElementById("applications-total");
 const filtersForm = document.getElementById("filters-form");
@@ -305,11 +307,96 @@ const serviceSelect = document.getElementById("type-service");
 const periodInput = document.getElementById("period");
 const managerSelect = document.getElementById("manager");
 const resetButton = document.getElementById("reset-filters");
-const connect = document.getElementById("connect");
+const connectButton = document.getElementById("connect");
+const exportButton = document.getElementById("export-button");
+const paginator = document.getElementById("paginator");
+const pageSizeSelect = document.getElementById("page-size");
 
-const rowActions = `<div class="table__button-container"><button class="table__button" type="button"><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M3.33337 12.6667L5.86671 12.1333L12 6L10 4L3.86671 10.1333L3.33337 12.6667Z" stroke="#334155" stroke-width="1.8" stroke-linejoin="round"/><path d="M9.19995 4.79999L11.2 6.79999" stroke="#334155" stroke-width="1.8" stroke-linecap="round"/></svg></button><button class="table__button" type="button"><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M8.00003 5.13334C8.62596 5.13334 9.13337 4.62592 9.13337 4C9.13337 3.37408 8.62596 2.86667 8.00003 2.86667C7.37411 2.86667 6.8667 3.37408 6.8667 4C6.8667 4.62592 7.37411 5.13334 8.00003 5.13334Z" fill="#334155"/><path d="M8.00003 9.13334C8.62596 9.13334 9.13337 8.62592 9.13337 8C9.13337 7.37408 8.62596 6.86667 8.00003 6.86667C7.37411 6.86667 6.8667 7.37408 6.8667 8C6.8667 8.62592 7.37411 9.13334 8.00003 9.13334Z" fill="#334155"/><path d="M8.00003 13.1333C8.62596 13.1333 9.13337 12.6259 9.13337 12C9.13337 11.3741 8.62596 10.8667 8.00003 10.8667C7.37411 10.8667 6.8667 11.3741 6.8667 12C6.8667 12.6259 7.37411 13.1333 8.00003 13.1333Z" fill="#334155"/></svg></button></div>`;
+// ---------- Хранилище ----------
+const STORAGE_KEY = "applications";
+
+const loadApplications = () => {
+    try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (raw) {
+            const parsed = JSON.parse(raw);
+            if (parsed && typeof parsed === "object" && !Array.isArray(parsed)) {
+                return parsed;
+            }
+        }
+    } catch (e) { /* ignore */ }
+    return structuredClone(seedApplications);
+};
+
+let store = loadApplications();
+
+const persist = () => {
+    try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(store));
+    } catch (e) { /* ignore quota */ }
+};
+
+const nextId = () => {
+    const ids = Object.keys(store).map(Number).filter(Number.isFinite);
+    const max = ids.length ? Math.max(...ids) : 1000;
+    return String(max + 1);
+};
+
+// ---------- Mock-сервис ----------
+const delay = (ms) => new Promise((resolve) => setTimeout(resolve, ms));
+
+// Вероятность искусственной ошибки для демонстрации обработки ошибок.
+// Поставьте 0, чтобы отключить.
+const FAILURE_RATE = 0.15;
+
+const mockService = {
+    async list() {
+        await delay(150);
+        return Object.entries(store).map(([id, application]) => ({ id, ...application }));
+    },
+    async create(payload) {
+        await delay(700);
+        if (Math.random() < FAILURE_RATE) {
+            throw new Error("Не удалось сохранить заявку. Попробуйте ещё раз.");
+        }
+        const id = nextId();
+        store[id] = { ...payload };
+        persist();
+        return { id, ...store[id] };
+    },
+    async update(id, payload) {
+        await delay(700);
+        if (Math.random() < FAILURE_RATE) {
+            throw new Error("Не удалось сохранить заявку. Попробуйте ещё раз.");
+        }
+        if (!store[id]) throw new Error("Заявка не найдена");
+        store[id] = { ...store[id], ...payload };
+        persist();
+        return { id, ...store[id] };
+    },
+    async remove(id) {
+        await delay(400);
+        if (Math.random() < FAILURE_RATE) {
+            throw new Error("Не удалось удалить заявку.");
+        }
+        if (!store[id]) throw new Error("Заявка не найдена");
+        delete store[id];
+        persist();
+        return { id };
+    }
+};
+
+// ---------- Состояние пагинации ----------
+const pagination = {
+    page: 1,
+    pageSize: Number(pageSizeSelect?.value) || 10
+};
+
 let connected = localStorage.getItem("connected") === "1" || Boolean(localStorage.getItem("appHtml"));
+
+// ---------- Фильтры ----------
 const normalizeStatus = (value) => (value === "Активно" ? "Активна" : value);
+
 const matchesFilters = (application) => {
     const query = searchInput.value.trim().toLowerCase();
     if (query) {
@@ -329,28 +416,49 @@ const matchesFilters = (application) => {
     return true;
 };
 
+const getFilteredEntries = () =>
+    Object.entries(store).filter(([, application]) => matchesFilters(application));
+
+// ---------- Рендер строк ----------
+const rowActionsTemplate = (id) => `
+<div class="table__button-container">
+    <button class="table__button" type="button" data-action="edit" data-id="${id}" aria-label="Редактировать">
+        <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 16 16" fill="none">
+            <path d="M3.33337 12.6667L5.86671 12.1333L12 6L10 4L3.86671 10.1333L3.33337 12.6667Z" stroke="#334155" stroke-width="1.8" stroke-linejoin="round"/>
+            <path d="M9.19995 4.79999L11.2 6.79999" stroke="#334155" stroke-width="1.8" stroke-linecap="round"/>
+        </svg>
+    </button>
+    <div class="table__menu-wrapper">
+        <button class="table__button" type="button" data-action="menu" data-id="${id}" aria-label="Действия">
+            <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 16 16" fill="none">
+                <path d="M8.00003 5.13334C8.62596 5.13334 9.13337 4.62592 9.13337 4C9.13337 3.37408 8.62596 2.86667 8.00003 2.86667C7.37411 2.86667 6.8667 3.37408 6.8667 4C6.8667 4.62592 7.37411 5.13334 8.00003 5.13334Z" fill="#334155"/>
+                <path d="M8.00003 9.13334C8.62596 9.13334 9.13337 8.62592 9.13337 8C9.13337 7.37408 8.62596 6.86667 8.00003 6.86667C7.37411 6.86667 6.8667 7.37408 6.8667 8C6.8667 8.62592 7.37411 9.13334 8.00003 9.13334Z" fill="#334155"/>
+                <path d="M8.00003 13.1333C8.62596 13.1333 9.13337 12.6259 9.13337 12C9.13337 11.3741 8.62596 10.8667 8.00003 10.8667C7.37411 10.8667 6.8667 11.3741 6.8667 12C6.8667 12.6259 7.37411 13.1333 8.00003 13.1333Z" fill="#334155"/>
+            </svg>
+        </button>
+        <div class="table__menu" data-menu-for="${id}" hidden>
+            <button class="table__menu-item table__menu-item--danger" type="button" data-action="delete" data-id="${id}">Удалить</button>
+        </div>
+    </div>
+</div>`;
+
 const renderRow = (id, application) => {
     const modifier = statusModifier[application.status] || "active";
-    return `<tr class="table__table-row"><td class="table__cell table__cell--id">${id}</td><td class="table__cell table__cell--client">${application.name}</td><td class="table__cell">${application.email}</td><td class="table__cell">${application.service}</td><td class="table__cell table__cell--status"><div class="table__status table__status--${modifier}">${application.status}</div></td><td class="table__cell table__cell--amount">${application.summ}</td><td class="table__cell">${application.date}</td><td class="table__cell table__cell--sla">${application.sla}</td><td class="table__cell">${rowActions}</td></tr>`;
+    return `<tr class="table__table-row" data-id="${id}">
+        <td class="table__cell table__cell--id">${id}</td>
+        <td class="table__cell table__cell--client">${application.name}</td>
+        <td class="table__cell">${application.email}</td>
+        <td class="table__cell">${application.service}</td>
+        <td class="table__cell table__cell--status"><div class="table__status table__status--${modifier}">${application.status}</div></td>
+        <td class="table__cell table__cell--amount">${application.summ}</td>
+        <td class="table__cell">${application.date}</td>
+        <td class="table__cell table__cell--sla">${application.sla}</td>
+        <td class="table__cell">${rowActionsTemplate(id)}</td>
+    </tr>`;
 };
 
-const paginator = document.getElementById("paginator");
-const pageSizeSelect = document.getElementById("page-size");
-
-const pagination = {
-    page: 1,
-    pageSize: Number(pageSizeSelect?.value) || 10
-};
-
-// --- данные с учётом фильтров ---
-const getFilteredEntries = () => {
-    const source = applications.ID ?? applications;
-    return Object.entries(source).filter(([, application]) => matchesFilters(application));
-};
-
-// --- рендер пагинатора ---
+// ---------- Пагинатор ----------
 const getPageList = (current, total) => {
-    // Возвращает массив номеров и "..." для отображения
     if (total <= 7) {
         return Array.from({ length: total }, (_, i) => i + 1);
     }
@@ -368,7 +476,6 @@ const getPageList = (current, total) => {
 
 const renderPaginator = (totalPages) => {
     if (!paginator) return;
-
     if (totalPages <= 1) {
         paginator.innerHTML = "";
         return;
@@ -376,8 +483,8 @@ const renderPaginator = (totalPages) => {
 
     const { page } = pagination;
     const pageList = getPageList(page, totalPages);
-
     const buttons = [];
+
     buttons.push(`<button class="paginator__button" data-page="first" ${page === 1 ? "disabled" : ""}>‹‹</button>`);
     buttons.push(`<button class="paginator__button" data-page="prev" ${page === 1 ? "disabled" : ""}>‹</button>`);
 
@@ -396,7 +503,26 @@ const renderPaginator = (totalPages) => {
     paginator.innerHTML = buttons.join("");
 };
 
-// --- рендер таблицы с пагинацией ---
+// ---------- Виджеты ----------
+const widgetCounts = document.querySelectorAll(".widget__count");
+
+const updateWidgets = () => {
+    const all = Object.values(store);
+    const counts = all.reduce((acc, a) => {
+        acc.total += 1;
+        if (a.status === "В работе") acc.inProgress += 1;
+        else if (a.status === "Просрочена") acc.overdue += 1;
+        else if (a.status === "Закрыта") acc.closed += 1;
+        return acc;
+    }, { total: 0, inProgress: 0, overdue: 0, closed: 0 });
+
+    if (widgetCounts[0]) widgetCounts[0].textContent = counts.total;
+    if (widgetCounts[1]) widgetCounts[1].textContent = counts.inProgress;
+    if (widgetCounts[2]) widgetCounts[2].textContent = counts.overdue;
+    if (widgetCounts[3]) widgetCounts[3].textContent = counts.closed;
+};
+
+// ---------- Рендер таблицы ----------
 const renderTable = () => {
     const rows = getFilteredEntries();
     totalLabel.textContent = `Всего: ${rows.length}`;
@@ -404,7 +530,6 @@ const renderTable = () => {
     const { pageSize } = pagination;
     const totalPages = Math.max(1, Math.ceil(rows.length / pageSize));
 
-    // если текущая страница вышла за пределы — корректируем
     if (pagination.page > totalPages) pagination.page = totalPages;
     if (pagination.page < 1) pagination.page = 1;
 
@@ -430,7 +555,66 @@ const applyFilters = () => {
     renderTable();
 };
 
-// клик по пагинатору (делегирование)
+// ---------- Действия в строках ----------
+const closeAllMenus = () => {
+    document.querySelectorAll(".table__menu[data-menu-for]").forEach((menu) => {
+        menu.hidden = true;
+    });
+};
+
+if (tbody) {
+    tbody.addEventListener("click", async (event) => {
+        const button = event.target.closest("button[data-action]");
+        if (!button) return;
+
+        const { action, id } = button.dataset;
+
+        if (action === "edit") {
+            closeAllMenus();
+            if (typeof window.openApplicationModal === "function") {
+                window.openApplicationModal(id);
+            }
+            return;
+        }
+
+        if (action === "menu") {
+            const menu = button.parentElement.querySelector(".table__menu");
+            const wasHidden = menu.hidden;
+            closeAllMenus();
+            menu.hidden = !wasHidden;
+            event.stopPropagation();
+            return;
+        }
+
+        if (action === "delete") {
+            closeAllMenus();
+            const application = store[id];
+            if (!application) return;
+
+            const ok = confirm(`Удалить заявку #${id} (${application.name})?`);
+            if (!ok) return;
+
+            try {
+                button.disabled = true;
+                await mockService.remove(id);
+                renderTable();
+                updateWidgets();
+            } catch (error) {
+                alert(error.message || "Не удалось удалить заявку");
+            } finally {
+                button.disabled = false;
+            }
+        }
+    });
+}
+
+document.addEventListener("click", (event) => {
+    if (!event.target.closest(".table__menu-wrapper")) {
+        closeAllMenus();
+    }
+});
+
+// ---------- Пагинация: события ----------
 if (paginator) {
     paginator.addEventListener("click", (event) => {
         const button = event.target.closest("button[data-page]");
@@ -450,7 +634,6 @@ if (paginator) {
     });
 }
 
-// смена размера страницы
 if (pageSizeSelect) {
     pageSizeSelect.addEventListener("change", () => {
         pagination.pageSize = Number(pageSizeSelect.value) || 10;
@@ -459,6 +642,7 @@ if (pageSizeSelect) {
     });
 }
 
+// ---------- Сброс фильтров ----------
 const resetFilters = () => {
     searchInput.value = "";
     statusSelect.value = "Все";
@@ -468,18 +652,8 @@ const resetFilters = () => {
     pagination.page = 1;
     applyFilters();
 };
-const delay = (ms) => new Promise((resolve) => setTimeout(resolve, ms));
 
-
-const connectToServer = async () => {
-    tbody.innerHTML = "";
-    await delay(400);
-    connected = true;
-    localStorage.setItem("connected", "1");
-    localStorage.removeItem("appHtml");
-    renderTable();
-};
-
+// ---------- Фильтры: события ----------
 filtersForm.addEventListener("submit", (event) => {
     event.preventDefault();
     applyFilters();
@@ -490,19 +664,23 @@ statusSelect.addEventListener("change", applyFilters);
 serviceSelect.addEventListener("change", applyFilters);
 periodInput.addEventListener("change", applyFilters);
 resetButton.addEventListener("click", resetFilters);
-window.addEventListener("DOMContentLoaded", () => {
-    if (!connected) return;
+
+// ---------- Подключение ----------
+const connectToServer = async () => {
+    tbody.innerHTML = "";
+    await delay(400);
+    connected = true;
     localStorage.setItem("connected", "1");
+    localStorage.removeItem("appHtml");
     renderTable();
-});
-if (connect) connect.addEventListener("click", connectToServer);
+    updateWidgets();
+};
 
-const exportButton = document.getElementById("export-button");
+if (connectButton) connectButton.addEventListener("click", connectToServer);
 
+// ---------- Экспорт CSV ----------
 const CSV_DELIMITER = ";";
-const CSV_HEADERS = [
-    "№", "Клиент", "Email", "Услуга", "Статус", "Сумма", "Дата создания", "SLA"
-];
+const CSV_HEADERS = ["№", "Клиент", "Email", "Услуга", "Статус", "Сумма", "Дата создания", "SLA"];
 
 const escapeCsvValue = (value) => {
     const str = String(value ?? "");
@@ -513,8 +691,7 @@ const escapeCsvValue = (value) => {
 };
 
 const exportToCsv = () => {
-    const source = applications.ID ?? applications;
-    const rows = Object.entries(source).filter(([, application]) => matchesFilters(application));
+    const rows = Object.entries(store).filter(([, application]) => matchesFilters(application));
 
     if (!rows.length) {
         alert("Нет заявок, подходящих под текущие фильтры.");
@@ -546,3 +723,11 @@ const exportToCsv = () => {
 };
 
 if (exportButton) exportButton.addEventListener("click", exportToCsv);
+
+// ---------- Инициализация ----------
+window.addEventListener("DOMContentLoaded", () => {
+    updateWidgets();
+    if (!connected) return;
+    localStorage.setItem("connected", "1");
+    renderTable();
+});
